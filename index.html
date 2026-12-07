@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>SNIPER ARENA - Ultimate Shooting Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <h1 class="logo">SNIPER<span>ARENA</span></h1>
+    <p class="tagline">Ultimate Shooting Challenge</p>
+    <div class="profile panel">
+      <div class="avatar">&#9678;</div>
+      <div class="profile-info">
+        <strong id="home-rank">Recruit</strong>
+        <span>Level <b id="home-level">1</b></span>
+        <div class="xpbar"><i id="home-xp"></i></div>
+      </div>
+      <div class="stat"><small>Best Score</small><b id="home-best">0</b></div>
+      <div class="stat"><small>Coins</small><b id="home-coins" class="coin">0</b></div>
+    </div>
+    <div class="menu">
+      <button class="btn primary" data-goto="modes">Play Game</button>
+      <button class="btn" data-goto="weapons">Weapon Selection</button>
+      <button class="btn" data-goto="achievements">Achievements</button>
+      <button class="btn" data-goto="howto">How to Play</button>
+    </div>
+  </section>
+
+  <!-- MODE SELECT -->
+  <section id="screen-modes" class="screen">
+    <h2>Select Mode</h2>
+    <div class="cards">
+      <button class="card mode-card" data-mode="classic"><h3>Classic Shooting</h3><p>10 bullets. Fixed target. 60 seconds. Pure accuracy.</p></button>
+      <button class="card mode-card" data-mode="moving"><h3>Moving Target</h3><p>15 bullets. The target slides across the range. Bonus for tight hits.</p></button>
+      <button class="card mode-card" data-mode="attack"><h3>Time Attack</h3><p>30 seconds. Hit as many targets as you can. Chain hits for combo bonus.</p></button>
+    </div>
+    <button class="btn" data-goto="home">Back</button>
+  </section>
+
+  <!-- WEAPONS -->
+  <section id="screen-weapons" class="screen">
+    <h2>Weapon Selection</h2>
+    <p class="coin-line">Coins: <b id="weapon-coins" class="coin">0</b></p>
+    <div id="weapon-list" class="cards"></div>
+    <button class="btn" data-goto="home">Back</button>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="screen-achievements" class="screen">
+    <h2>Achievements</h2>
+    <div id="achievement-list" class="cards"></div>
+    <button class="btn" data-goto="home">Back</button>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <h2>How to Play</h2>
+    <div class="panel howto">
+      <p><b>Aim:</b> move the mouse, or drag your finger on the range.</p>
+      <p><b>Shoot:</b> left click or tap. Closer to the center scores more (bullseye = 10).</p>
+      <p><b>Reload:</b> press R or tap the Reload button. Each rifle reloads at a different speed.</p>
+      <p><b>Pause:</b> press ESC or tap Pause.</p>
+      <p><b>Weapons:</b> accuracy shrinks your shot spread, stability reduces sway, zoom enlarges the target.</p>
+      <p><b>Earn coins</b> every match and spend them on better rifles.</p>
+    </div>
+    <button class="btn" data-goto="home">Back</button>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div><small>Score</small><b id="hud-score">0</b></div>
+      <div><small>Time</small><b id="hud-time">0</b></div>
+      <div><small>Ammo</small><b id="hud-ammo">0/0</b></div>
+      <div><small>Combo</small><b id="hud-combo">x0</b></div>
+      <div class="hud-btns">
+        <button class="btn small" id="btn-reload">Reload (R)</button>
+        <button class="btn small" id="btn-pause">Pause</button>
+      </div>
+    </div>
+    <div id="status" class="status">Ready</div>
+    <div id="range">
+      <div class="wall"></div>
+      <div class="lane"></div>
+      <div id="target"></div>
+      <div id="crosshair"><i></i><i></i><i></i><i></i><span></span></div>
+      <div id="reload-bar"><i></i></div>
+      <div id="pause-overlay" class="overlay hidden">
+        <h2>Paused</h2>
+        <button class="btn primary" id="btn-resume">Resume</button>
+        <button class="btn" id="btn-quit">Quit to Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen">
+    <h2>Mission Report</h2>
+    <div class="panel results">
+      <div class="big"><small>Total Score</small><b id="res-score">0</b></div>
+      <div class="grid">
+        <div><small>Shots</small><b id="res-shots">0</b></div>
+        <div><small>Hits</small><b id="res-hits">0</b></div>
+        <div><small>Misses</small><b id="res-misses">0</b></div>
+        <div><small>Accuracy</small><b id="res-acc">0%</b></div>
+        <div><small>Coins Earned</small><b id="res-coins" class="coin">0</b></div>
+        <div><small>Rank</small><b id="res-rank">-</b></div>
+      </div>
+      <p id="res-note"></p>
+    </div>
+    <div class="menu row">
+      <button class="btn primary" id="btn-again">Play Again</button>
+      <button class="btn" data-goto="home">Back to Home</button>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
